@@ -29,3 +29,20 @@ jobs:
 
       - name: Deploy project
         run: vercel deploy --prebuilt --prod
+
+  load-test:
+    needs: deploy # only runs if deploy succeeded
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run load test against the live site
+        uses: grafana/run-k6-action@v1
+        with:
+          path: tests/load-test.js
+        env:
+          BASE_URL: https://devops-cicd-vercel.vercel.app # change if your Vercel URL is different
