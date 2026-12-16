@@ -1,7 +1,7 @@
 import http from "k6/http";
 import { check, sleep } from "k6";
 
-const BASE_URL = __ENV.BASE_URL || "https://github.com/MuneebaJaved46/daily-expense-tracker.git";
+const BASE_URL = __ENV.BASE_URL || "https://devops-cicd-vercel.vercel.app";
 
 export const options = {
   stages: [
